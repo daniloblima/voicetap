@@ -6,23 +6,47 @@
     android:padding="12dp"
     android:background="?attr/selectableItemBackground">
 
-    <TextView
-        android:id="@+id/dateTextView"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="01/01/2026 12:00"
-        android:textSize="12sp"
-        android:textColor="@android:color/darker_gray"/>
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
-    <TextView
-        android:id="@+id/textPreviewTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Preview do texto transcrito..."
-        android:textSize="14sp"
-        android:layout_marginTop="4dp"
-        android:maxLines="2"
-        android:ellipsize="end"/>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/dateTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="01/01/2026 12:00"
+                android:textSize="12sp"
+                android:textColor="@android:color/darker_gray"/>
+
+            <!-- Texto completo (sem truncamento) -->
+            <TextView
+                android:id="@+id/textPreviewTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Texto completo da transcrição..."
+                android:textSize="14sp"
+                android:layout_marginTop="4dp"/>
+
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/deleteButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_delete"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Deletar"
+            android:layout_marginStart="8dp"/>
+
+    </LinearLayout>
 
     <View
         android:layout_width="match_parent"

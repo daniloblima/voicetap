@@ -26,7 +26,8 @@ data class TranscriptionRecord(
     }
 
     fun getFormattedDate(): String {
-        val sdf = java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.getDefault())
+        // Formato compacto: "14/01 14:35" (sem ano)
+        val sdf = java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.getDefault())
         return sdf.format(java.util.Date(timestamp))
     }
 

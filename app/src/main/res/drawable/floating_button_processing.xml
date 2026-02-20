@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botão flutuante processando: Laranja 70% opaco -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#B3FF9800" />
+    <size
+        android:width="60dp"
+        android:height="60dp" />
+</shape>

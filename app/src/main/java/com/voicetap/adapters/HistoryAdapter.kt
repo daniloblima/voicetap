@@ -6,13 +6,24 @@ import androidx.recyclerview.widget.RecyclerView
 import com.voicetap.data.TranscriptionRecord
 import com.voicetap.databinding.ItemHistoryBinding
 
+interface HistoryItemListener {
+    fun onItemClick(record: TranscriptionRecord)
+    fun onItemLongClick(record: TranscriptionRecord)
+    fun onDeleteClick(record: TranscriptionRecord)
+}
+
 class HistoryAdapter(
-    private var items: List<TranscriptionRecord>
+    private var items: List<TranscriptionRecord>,
+    private var listener: HistoryItemListener? = null
 ) : RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder>() {
 
     fun updateData(newItems: List<TranscriptionRecord>) {
         items = newItems
         notifyDataSetChanged()
+    }
+
+    fun setListener(listener: HistoryItemListener) {
+        this.listener = listener
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HistoryViewHolder {
@@ -25,7 +36,7 @@ class HistoryAdapter(
     }
 
     override fun onBindViewHolder(holder: HistoryViewHolder, position: Int) {
-        holder.bind(items[position])
+        holder.bind(items[position], listener)
     }
 
     override fun getItemCount(): Int = items.size
@@ -34,9 +45,26 @@ class HistoryAdapter(
         private val binding: ItemHistoryBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(record: TranscriptionRecord) {
+        fun bind(record: TranscriptionRecord, listener: HistoryItemListener?) {
             binding.dateTextView.text = record.getFormattedDate()
-            binding.textPreviewTextView.text = record.getPreviewText(80)
+            // Texto completo (sem truncamento)
+            binding.textPreviewTextView.text = record.text
+
+            // Short press - copiar texto
+            binding.root.setOnClickListener {
+                listener?.onItemClick(record)
+            }
+
+            // Long press - menu popup
+            binding.root.setOnLongClickListener {
+                listener?.onItemLongClick(record)
+                true
+            }
+
+            // Botão deletar
+            binding.deleteButton.setOnClickListener {
+                listener?.onDeleteClick(record)
+            }
         }
     }
 }
